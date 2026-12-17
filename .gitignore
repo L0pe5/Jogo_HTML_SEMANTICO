@@ -1,0 +1,7 @@
+tagquest.sqlite*
+.vercel/
+.env*
+node_modules/
+public/
+settings.json
+demo.json

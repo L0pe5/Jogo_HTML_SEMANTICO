@@ -1,51 +1,81 @@
-<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Semantic HTML Challenge</title>
-    <meta name="description" content="Jogo educativo de HTML Semântico">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tag Quest • HTML semântico</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
 </head>
 <body>
-    <main class="container">
-        <h1 role="heading" aria-level="1">🎮 Jogo de Desafios em HTML Semântico</h1>
-        <p class="subtitle">Arraste as tags semânticas para os lugares corretos!</p>
-        
-        <section class="level-selector" id="level-selector">
-            <h2>Escolha o nível de dificuldade:</h2>
-            <div class="buttons">
-                <button data-level="easy">Fácil</button>
-                <button data-level="medium">Médio</button>
-                <button data-level="hard">Difícil</button>
-                <button data-level="expert">Expert</button>
-                <button data-level="extreme">Extremo</button>
-            </div>
-        </section>
-
-        <section class="game-area" id="game-area" style="display: none;">
-            <header class="challenge-info">
-                <h2 id="challenge-title">Desafio: Blog Simples</h2>
-                <p id="challenge-description">Arraste as tags para construir a estrutura semântica correta.</p>
-            </header>
-
-            <section class="page-layout" id="page-layout">
-                <!-- Áreas serão geradas dinamicamente pelo JavaScript -->
-            </section>
-
-            <aside class="tag-bank" id="tag-bank">
-                <!-- Tags serão geradas dinamicamente pelo JavaScript -->
-            </aside>
-
-            <footer class="feedback">
-                <p id="message">Escolha a tag semântica correta!</p>
-                <p>Pontuação: <span id="score">0</span></p>
-                <p>Nível: <span id="current-level">-</span></p>
-                <div id="button-container"></div>
-            </footer>
-        </section>
-    </main>
-
-    <script src="script.js"></script>
+<header><strong><b>&lt;/&gt;</b> Tag Quest</strong><span>HTML SEMÂNTICO</span></header>
+<main>
+<section id="welcome">
+<div class="hero">
+<svg viewBox="0 0 200 150" aria-hidden="true" shape-rendering="crispEdges">
+<defs><path id="star" d="M-2 -8h4v6h6v4h-6v6h-4V2h-6v-4h6z"/></defs>
+<g fill="#ffd669"><use href="#star" x="26" y="52"/><use href="#star" x="164" y="20"/></g>
+<g fill="#a892ff"><use href="#star" x="178" y="100"/><use href="#star" x="55" y="15"/></g>
+<ellipse cx="101" cy="138" rx="43" ry="4" fill="#12102b"/>
+<path fill="#8471ff" d="M64 30h8v10h8v9h40v-9h8V30h8v12h-8v13h14v12h10v12h10v32h-12V91h-8v22h-13v11h-21v-12H92v12H71v-11H58V91h-8v20H38V79h10V67h10V55h14V42h-8z"/>
+<path fill="#c2afff" d="M58 55h84v12h-12v-5H70v5H58zM48 67h10v12H48zm94 0h10v12h-10z"/>
+<path fill="#191831" d="M70 70h60v6h6v20h-6v6H70v-6h-6V76h6z"/>
+<path fill="#66ffcf" d="M77 78h9v15h-9zm37 0h9v15h-9z"/>
+</svg>
+<div class="label">5 NÍVEIS &nbsp; / &nbsp; 75 MISSÕES</div>
+<h1>Domine as <em>tags.</em></h1>
+<p>Escolha a tag certa para cada parte da página.<br>Complete as missões e desbloqueie novos níveis.</p>
+</div>
+</section>
+<p id="notice" role="alert"></p>
+<form id="entry">
+<h2>Identifique-se para jogar</h2>
+<label>Nome ou matrícula<input name="name" required minlength="2" maxlength="60" autocomplete="off"></label>
+<p>Use uma identificação única. A mesma identificação retoma a partida, mesmo em outro aparelho.</p>
+<button class="primary">Entrar no jogo →</button>
+<button type="button" id="toAdmin">Área administrativa</button>
+</form>
+<form id="login" hidden>
+<h2>Área administrativa</h2>
+<label>Usuário<input name="name" required autocomplete="username"></label>
+<label>Senha<input name="password" type="password" required autocomplete="current-password"></label>
+<button class="primary">Entrar</button> <button type="button" id="cancel">Voltar</button>
+</form>
+<div class="row" id="user" hidden><strong id="identity"></strong><button id="exit">Sair</button></div>
+<section id="admin" hidden>
+<div class="row"><h2>Resultados individuais</h2><button id="refresh">Atualizar</button></div>
+<p id="storageStatus"></p>
+<details id="setup"><summary>Conectar ao MockAPI</summary>
+<form id="connect">
+<p>No <a href="https://mockapi.io/projects" target="_blank" rel="noopener">MockAPI</a>, crie um projeto e um recurso vazio chamado jogadores. Mantenha o id automático e adicione o campo payload do tipo String. Não gere registros fictícios.</p>
+<p>Ao conectar, os jogadores e resultados locais serão copiados para esse recurso com criptografia. Guarde uma cópia do arquivo settings.json do servidor para recuperar o acesso aos dados.</p>
+<label>URL completa do recurso<input type="url" name="url" placeholder="https://SEU-ID.mockapi.io/api/v1/jogadores" required></label>
+<label>Senha administrativa atual<input type="password" name="current" autocomplete="current-password" required></label>
+<button class="primary">Conectar e transferir resultados</button>
+</form></details><label>Jogador<select id="players"></select></label>
+<div id="report"></div>
+<details><summary>Alterar senha administrativa</summary>
+<form id="password">
+<label>Senha atual<input name="current" type="password" autocomplete="current-password" required></label>
+<label>Nova senha (mínimo de 8 caracteres)<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+<label>Confirme a nova senha<input name="confirm" type="password" autocomplete="new-password" required></label>
+<button class="primary">Salvar senha</button>
+</form></details>
+</section>
+<section id="home" hidden><div class="row"><h2>Escolha seu nível</h2><span id="total"></span></div>
+<div id="levels"></div>
+</section>
+<section id="play" hidden>
+<div class="row"><button id="back">← Níveis</button><span id="stats"></span></div>
+<progress id="progress"></progress>
+<h2 id="title"></h2>
+<p id="intro"></p>
+<div class="board">
+<aside><div class="label">BANCO DE TAGS</div><div id="bank"></div>
+<p id="message" role="status"></p><button id="next" hidden></button></aside>
+<div id="zones"></div>
+</div>
+</section>
+</main>
 </body>
 </html>
